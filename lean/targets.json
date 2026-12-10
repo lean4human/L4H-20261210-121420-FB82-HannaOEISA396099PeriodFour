@@ -24,6 +24,30 @@
           "value": "从第 3 项起，只需知道下标模 4 的余数，就能确定相应系数模 4 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source begins at degree one. The conclusion begins at n = 3 and makes no claim at n = 0, 1, or 2. Its first four indices 3, 4, 5, 6 give the phase 1, 3, 3, 1.",
+        "correspondence": {
+          "conclusion": "For every n greater than two the remainder is one when n modulo four is two or three and is three for the other two residue classes.",
+          "correspondence": "Lean coefficient extraction is the a(n) of the generating series. The upstream generating_equation and generating_unique identify the single series addressed by the source with the solutions of the two Lean hypotheses.",
+          "definitions": "The generating series has integer coefficients and begins at degree one. The factors are the second and third compositional iterates, with ordinary multiplication between them.",
+          "hypotheses": "Lean assumes that the constant coefficient is zero and that the series satisfies the same fixed-point equation. The residue assertion additionally assumes 2 < n after quantifying the index.",
+          "reviewer": "site-review-Vc0w-8qRpIqVflKiKpyG-HNL1nRow5-ztonRFJ6YLjg",
+          "scope": "The current target is COMMENTS paragraph 2 only. The three other conjectures have separate source paragraphs and declarations. Hanna is the source author and TrureTuring is credited for the formal proof.",
+          "source_statement": "OEIS A396099 COMMENTS paragraph 2 gives a repeating residue block of 1, 3, 3, 1 modulo four for n greater than two. NAME, OFFSET, FORMULA (2.a) and EXAMPLE identify the generating series."
+        },
+        "dependencies": "The target imports only Mathlib and uses its formal series, substitution, coefficient extraction and remainders. The independent witness and uniqueness are cited separately from the frozen proposition.",
+        "domains": "Lean quantifies over PowerSeries ℤ and natural indices. Under n > 2 each integer index of the prose is represented by a natural number. Integer remainder modulo the positive divisor four selects the unique representative in zero through three.",
+        "evidence": {
+          "audit_sha256": "9a56e9b15af2133c35399105b58ca105c8101b8935fc555ec51879484bde51b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "819653aadeb38223acef1a49410deaed770f7420f2fefe1216759e6e90e41660"
+        },
+        "nonvacuity": "At the fixed TrureTuring revision, generating_equation supplies a witness with zero constant coefficient and the required equation. The index constraint is inhabited by 3.",
+        "preparer": "site-publication-5b596b86c778c5a8835bbde513e028deb256f6c3",
+        "reviewer": "site-review-Vc0w-8qRpIqVflKiKpyG-HNL1nRow5-ztonRFJ6YLjg",
+        "source_sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281",
+        "target_digest": "1aba3be89a81c7d990889e50b9bfcc95f5aa51b93c3adb33bf0bac10f8696a58"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "5b596b86c778c5a8835bbde513e028deb256f6c3",
         "sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1aba3be89a81c7d990889e50b9bfcc95f5aa51b93c3adb33bf0bac10f8696a58"
     }
   }
