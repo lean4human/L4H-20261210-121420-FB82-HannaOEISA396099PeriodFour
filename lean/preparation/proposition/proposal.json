@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by",
+      "id": "series-coefficients",
+      "lean_fragment": "PowerSeries.coeff n A % 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is in $\\mathbb Z[[x]]$ with $A(0)=0$.",
+      "id": "zero-constant",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=x+A(A(x))\\,A(A(A(x))).",
+      "id": "iterated-fixed-point",
+      "lean_fragment": "A = PowerSeries.X + A.subst A * (A.subst A).subst A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that the residues of $a(n)$ modulo $4$, starting at $n=3$, repeat as $1,3,3,1$. Equivalently, for every integer $n>2$,\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 2 \\text{ or } 3\\pmod{4},\\\\\n3 & \\text{if } n\\equiv 0 \\text{ or } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "id": "period-four",
+      "lean_fragment": "∀ n : ℕ, 2 < n →\n      PowerSeries.coeff n A % 4 =\n        if n % 4 = 3 ∨ n % 4 = 2 then 1 else 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b596b86c778c5a8835bbde513e028deb256f6c3",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the signed integer coefficient remainder for every index greater than two through a single condition on the natural index modulo four.",
+      "credit": "Paul D. Hanna is credited with the conjecture recorded in OEIS A396099. TrureTuring supplied the formal proof and uniqueness theorem at the cited commit.",
+      "motivation": "The conjecture reduces the coefficient residue problem for a recursively composed generating series to four index classes.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna conjectured that the residues of $a(n)$ modulo $4$, starting at $n=3$, repeat as $1,3,3,1$. Equivalently, for every integer $n>2$,\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 2 \\text{ or } 3\\pmod{4},\\\\\n3 & \\text{if } n\\equiv 0 \\text{ or } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna’s period-four coefficient conjecture for OEIS A396099"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个大于二的下标指定整数系数的模四余数，并通过零常数项和固定点方程确定生成函数。",
+      "credit": "原猜想归于 OEIS A396099 条目的作者 Paul D. Hanna。TrureTuring 在所引固定提交给出形式化证明和唯一性定理。",
+      "motivation": "数列的生成函数由自身两种复合迭代的乘积定义。猜想把系数的模四余数化为四个下标同余类。",
+      "statement": "设整系数形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 由下式定义。\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna 猜想，从 $n=3$ 起，$a(n)$ 模 $4$ 的余数按 $1,3,3,1$ 循环。等价地，对每个整数 $n>2$，都有\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{若 } n\\equiv 2 \\text{ 或 } 3\\pmod{4},\\\\\n3 & \\text{若 } n\\equiv 0 \\text{ 或 } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna 关于 OEIS A396099 系数模 4 的周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121420-FB82-HannaOEISA396099PeriodFour",
+  "review_scope": {
+    "boundary_cases": "The source begins at degree one. The conclusion begins at n = 3 and makes no claim at n = 0, 1, or 2. Its first four indices 3, 4, 5, 6 give the phase 1, 3, 3, 1.",
+    "correspondence": {
+      "conclusion": "For every n greater than two the remainder is one when n modulo four is two or three and is three for the other two residue classes.",
+      "correspondence": "Lean coefficient extraction is the a(n) of the generating series. The upstream generating_equation and generating_unique identify the single series addressed by the source with the solutions of the two Lean hypotheses.",
+      "definitions": "The generating series has integer coefficients and begins at degree one. The factors are the second and third compositional iterates, with ordinary multiplication between them.",
+      "hypotheses": "Lean assumes that the constant coefficient is zero and that the series satisfies the same fixed-point equation. The residue assertion additionally assumes 2 < n after quantifying the index.",
+      "reviewer": "site-review-Vc0w-8qRpIqVflKiKpyG-HNL1nRow5-ztonRFJ6YLjg",
+      "scope": "The current target is COMMENTS paragraph 2 only. The three other conjectures have separate source paragraphs and declarations. Hanna is the source author and TrureTuring is credited for the formal proof.",
+      "source_statement": "OEIS A396099 COMMENTS paragraph 2 gives a repeating residue block of 1, 3, 3, 1 modulo four for n greater than two. NAME, OFFSET, FORMULA (2.a) and EXAMPLE identify the generating series."
+    },
+    "dependencies": "The target imports only Mathlib and uses its formal series, substitution, coefficient extraction and remainders. The independent witness and uniqueness are cited separately from the frozen proposition.",
+    "domains": "Lean quantifies over PowerSeries ℤ and natural indices. Under n > 2 each integer index of the prose is represented by a natural number. Integer remainder modulo the positive divisor four selects the unique representative in zero through three.",
+    "nonvacuity": "At the fixed TrureTuring revision, generating_equation supplies a witness with zero constant coefficient and the required equation. The index constraint is inhabited by 3.",
+    "preparer": "site-publication-5b596b86c778c5a8835bbde513e028deb256f6c3",
+    "reviewer": "site-review-Vc0w-8qRpIqVflKiKpyG-HNL1nRow5-ztonRFJ6YLjg",
+    "source_sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281",
+    "target_digest": "1aba3be89a81c7d990889e50b9bfcc95f5aa51b93c3adb33bf0bac10f8696a58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396099, COMMENTS (%C), second paragraph. “Conjecture: a(n) = [1,3,3,1] repeating (mod 4) for n > 2.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the period-four pattern in OEIS A396099. TrureTuring proved the full coefficient congruence in D5.S1.Recurrence.Parity.IterateProductTwoThreeModFour.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The Lean4Human proof uses generating_unique from the same module to identify the series given by the OEIS equation.",
+    "revision": "5b596b86c778c5a8835bbde513e028deb256f6c3",
+    "sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281"
+  },
+  "source_digest": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281",
+  "sources": {
+    "README.md": {
+      "sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The coefficient congruence in the second COMMENTS paragraph of OEIS A396099. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + A.subst A * (A.subst A).subst A →\n    ∀ n : ℕ, 2 < n →\n      PowerSeries.coeff n A % 4 =\n        if n % 4 = 3 ∨ n % 4 = 2 then 1 else 3\n",
+    "state": "preparing",
+    "target_digest": "1aba3be89a81c7d990889e50b9bfcc95f5aa51b93c3adb33bf0bac10f8696a58"
+  },
+  "target_id": "proposition"
+}

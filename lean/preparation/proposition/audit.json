@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET gives the first sequence index as one. Lean permits extraction at zero, while the conjecture applies only from index three.",
+      "clause": "series-coefficients",
+      "conclusion": "The target applies integer remainder to the coefficient itself. It preserves the distinction between the index and its coefficient.",
+      "definitions": "The coefficient function sends n and A to the integer multiplying x raised to n, which is precisely the a(n) introduced in the source.",
+      "dependencies": "PowerSeries.coeff is provided by Mathlib. The upstream generatingSeries and coeff_mk identify its coefficients with the upstream integer a.",
+      "hypotheses": "The series starts at degree one, so the degree-zero coefficient vanishes. The specified equation is imposed in the next obligation.",
+      "nonvacuity": "The fixed upstream generating_equation gives an actual formal series, and generatingSeries is defined as mk a at lines 113–115.",
+      "quantifiers": "The generating series is an integer formal series and each natural index names a coefficient without any extra witness.",
+      "scope_and_credit": "Hanna’s NAME, OFFSET and FORMULA give the coefficient convention. The coefficient definition anchors the second COMMENTS paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vanishing assertion concerns coefficient zero only. It does not assert that the coefficients at one or two are zero.",
+      "clause": "zero-constant",
+      "conclusion": "The zero term is a hypothesis for the coefficient assertion and for the well-defined formal compositions. It is not a separate consequence claimed by the target.",
+      "definitions": "The constant coefficient is the coefficient of x to the zeroth power, so PowerSeries.constantCoeff A = 0 expresses A(0) = 0.",
+      "dependencies": "Mathlib’s constant coefficient operation expresses the source condition. The upstream existence citation supplies the witness independently of the target.",
+      "hypotheses": "The source’s summation from degree one entails this hypothesis. It is not a restriction added to the source series.",
+      "nonvacuity": "The first conjunct of generating_equation states exactly that generatingSeries has zero constant coefficient.",
+      "quantifiers": "The target universally quantifies the integer formal series before requiring its constant coefficient to vanish.",
+      "scope_and_credit": "The condition is implicit in the summation convention in Hanna’s FORMULA and explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same series is substituted at every occurrence. Zero constant coefficient permits the compositions, and no inverse series is required by this target.",
+      "clause": "iterated-fixed-point",
+      "conclusion": "The equality is oriented as A equals X plus the product, just as in FORMULA (2.a) and the expanded equation in EXAMPLE.",
+      "definitions": "PowerSeries.X is x. A.subst A gives A(A(x)) and (A.subst A).subst A gives A(A(A(x))). The intervening product is ordinary multiplication.",
+      "dependencies": "Mathlib supplies substitution and multiplication. The cited proof unfolds upstream iterate and simplifies X substituted by A using the zero constant coefficient premise.",
+      "hypotheses": "This is the second premise after constantCoeff A = 0. It neither assumes the conjectured residue nor imposes a separate coefficient value.",
+      "nonvacuity": "The final conjunct of generating_equation supplies the equation, and generating_unique identifies every eligible series with that witness.",
+      "quantifiers": "The fixed-point equation applies to each candidate A before the target quantifies the coefficient index.",
+      "scope_and_credit": "The equation belongs to Hanna’s OEIS entry. The existence and uniqueness declarations are separate TrureTuring results used to justify correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index three is included and index two is excluded. At indices three through six the corresponding index residues are three, zero, one and two.",
+      "clause": "period-four",
+      "conclusion": "The if branch assigns one at index residues three and two. The else branch assigns three at index residues zero and one, giving the same block as the source.",
+      "definitions": "Coefficient remainder uses the integer modulo operation. Index remainder uses the natural modulo operation and is one of zero, one, two or three.",
+      "dependencies": "The target needs only Mathlib. The cited hanna_conjecture has the identical natural bound and remainder branches for the unique series at the fixed revision.",
+      "hypotheses": "Both conditions on A are inherited from the earlier obligations. The sole additional hypothesis is the lower bound on n.",
+      "nonvacuity": "Index three satisfies the bound, and generating_equation provides an eligible A. The initial data corroborate the phase without serving as a proof of all indices.",
+      "quantifiers": "The residue condition applies to every natural index n satisfying 2 < n. These are exactly the integer indices n > 2 in the source.",
+      "scope_and_credit": "Hanna’s second COMMENTS paragraph is the original conjecture, and TrureTuring supplied the positive proof. The sibling paragraphs state separate propositions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "819653aadeb38223acef1a49410deaed770f7420f2fefe1216759e6e90e41660",
+  "repository": "lean4human/L4H-20261210-121420-FB82-HannaOEISA396099PeriodFour",
+  "reviewer_operation": "site-review-Vc0w-8qRpIqVflKiKpyG-HNL1nRow5-ztonRFJ6YLjg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and FORMULA (2.a) give the defining identity, FORMULA explains compositional iteration and the coefficient convention, and OFFSET confirms the first index. The reviewed clauses anchor the series, its zero constant term, its fixed-point equation and the full universally quantified residue assertion in COMMENTS paragraph 2. The other three COMMENTS paragraphs are separately stated conjectures with separate targets. The fixed upstream existence and uniqueness declarations account for the target quantifying over every series satisfying the source definition.",
+  "source_digest": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281",
+  "target_id": "proposition"
+}
