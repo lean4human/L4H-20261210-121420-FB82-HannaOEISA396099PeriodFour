@@ -31,11 +31,11 @@
         "locator": "OEIS A396099, COMMENTS (%C), second paragraph. “Conjecture: a(n) = [1,3,3,1] repeating (mod 4) for n > 2.”",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna proposed the period-four pattern in OEIS A396099. TrureTuring proved the full coefficient congruence in D5.S1.Recurrence.Parity.IterateProductTwoThreeModFour.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The Lean4Human proof uses generating_unique from the same module to identify the series given by the OEIS equation.",
-        "revision": "5b596b86c778c5a8835bbde513e028deb256f6c3",
-        "sha256": "90aff83fe99e6ff759f3525007ebda6d8465266018f5939e5b76dab724f2b281"
+        "revision": "2e25d11d80d04003b216af2cfe15f39a06fb818d",
+        "sha256": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954"
       },
       "state": "preparing",
-      "target_digest": "1aba3be89a81c7d990889e50b9bfcc95f5aa51b93c3adb33bf0bac10f8696a58"
+      "target_digest": "04c855098c372e1da649ab07c540164f78aa63f7227a721034c914df95f6f443"
     }
   }
 }
