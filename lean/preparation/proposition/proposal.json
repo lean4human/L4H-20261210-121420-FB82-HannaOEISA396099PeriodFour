@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by",
+      "id": "series-and-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is in $\\mathbb Z[[x]]$ with $A(0)=0$. The terms $A(A(x))$ and $A(A(A(x)))$ are compositions of formal power series, and their product is ordinary series multiplication.",
+      "id": "zero-constant",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$",
+      "id": "composition-fixed-point",
+      "lean_fragment": "    A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that the residues of $a(n)$ modulo $4$, starting at $n=3$, repeat as $1,3,3,1$. Equivalently, for every integer $n>2$,\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 2 \\text{ or } 3\\pmod{4},\\\\\n3 & \\text{if } n\\equiv 0 \\text{ or } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "id": "period-four-congruence",
+      "lean_fragment": "    ∀ n : ℕ, 2 < n →\n      PowerSeries.coeff n A % 4 =\n        if n % 4 = 3 ∨ n % 4 = 2 then 1 else 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e25d11d80d04003b216af2cfe15f39a06fb818d",
+  "reading": {
+    "en": {
+      "contribution": "The target retains the integer formal-series fixed point and the complete periodic congruence. The candidate proof applies the pinned uniqueness and congruence declarations.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396099, COMMENTS paragraph 2. Trureturing proved it in hanna_conjecture and supplied generating_equation and generating_unique at the fixed revision.",
+      "motivation": "A396099 comes from an equation built from two compositional iterates. Hanna asks for the exact remainder modulo four of every coefficient from the third onward.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna conjectured that the residues of $a(n)$ modulo $4$, starting at $n=3$, repeat as $1,3,3,1$. Equivalently, for every integer $n>2$,\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 2 \\text{ or } 3\\pmod{4},\\\\\n3 & \\text{if } n\\equiv 0 \\text{ or } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna’s period-four coefficient conjecture for OEIS A396099"
+    },
+    "zh": {
+      "contribution": "冻结目标在整系数形式幂级数上保留原固定点假设及完整的周期同余。解答借助固定提交中的唯一性定理，把满足假设的级数与已证同余的级数对应起来。",
+      "credit": "Paul D. Hanna 在 OEIS A396099 评论第 2 段提出猜想。Trureturing 在固定提交的 hanna_conjecture 中证明该猜想，并给出归一化固定点的存在性和唯一性。",
+      "motivation": "OEIS A396099 的生成函数满足由二重和三重复合构成的固定点方程。Hanna 猜想从第 3 项起，每个系数模 4 的余数按四项循环。",
+      "statement": "设整系数形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 由下式定义。\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna 猜想，从 $n=3$ 起，$a(n)$ 模 $4$ 的余数按 $1,3,3,1$ 循环。等价地，对每个整数 $n>2$，都有\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{若 } n\\equiv 2 \\text{ 或 } 3\\pmod{4},\\\\\n3 & \\text{若 } n\\equiv 0 \\text{ 或 } 1\\pmod{4}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna 关于 OEIS A396099 系数模 4 的周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121420-FB82-HannaOEISA396099PeriodFour",
+  "review_scope": {
+    "boundary_cases": "Over indices 3, 4, 5, 6 the coefficient residues are 1, 3, 3, 1. Degrees zero, one and two are outside the residue assertion.",
+    "correspondence": {
+      "conclusion": "Every n > 2 gives integer coefficient remainder 1 for index residues 2 and 3, and remainder 3 for index residues 0 and 1.",
+      "correspondence": "The normalized integer fixed point exists and is unique by the pinned declarations. The universal implication over A consequently expresses the claim about the OEIS coefficient sequence.",
+      "definitions": "FORMULA starts the coefficient expansion at degree one. In (2.a) the powers denote compositional iterates, and EXAMPLE writes both iterates as nested compositions.",
+      "hypotheses": "The target quantifies over integer formal power series with zero constant coefficient that satisfy exactly the fixed-point equation of FORMULA (2.a).",
+      "reviewer": "site-review-SfSXNGzvp34QWFEe92WYh9oc3BwQmGdZioA9sNRq6fY",
+      "scope": "The target covers the whole second COMMENTS conjecture. The first, third and fourth paragraphs are separately posed companion conjectures with their own statements and declarations.",
+      "source_statement": "Hanna’s OEIS A396099, COMMENTS paragraph 2, archived HTML line 202, asks for the complete 1, 3, 3, 1 cycle modulo four for n > 2."
+    },
+    "dependencies": "Target imports Mathlib. Solution imports the pinned module, unfolds iterate and simplifies subst_X, then applies generating_unique, coeff_mk and hanna_conjecture.",
+    "domains": "The series is over ℤ, and natural n with 2 < n represents all admissible integer indices. Coefficients are reduced in ℤ modulo four.",
+    "nonvacuity": "generating_equation supplies a zero-constant integer fixed point, generating_unique identifies every qualifying series with it, and n = 3 satisfies the index guard.",
+    "preparer": "site-publication-2e25d11d80d04003b216af2cfe15f39a06fb818d",
+    "reviewer": "site-review-SfSXNGzvp34QWFEe92WYh9oc3BwQmGdZioA9sNRq6fY",
+    "source_sha256": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954",
+    "target_digest": "04c855098c372e1da649ab07c540164f78aa63f7227a721034c914df95f6f443"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396099, COMMENTS (%C), second paragraph. “Conjecture: a(n) = [1,3,3,1] repeating (mod 4) for n > 2.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the period-four pattern in OEIS A396099. TrureTuring proved the full coefficient congruence in D5.S1.Recurrence.Parity.IterateProductTwoThreeModFour.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The Lean4Human proof uses generating_unique from the same module to identify the series given by the OEIS equation.",
+    "revision": "2e25d11d80d04003b216af2cfe15f39a06fb818d",
+    "sha256": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954"
+  },
+  "source_digest": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954",
+  "sources": {
+    "README.md": {
+      "sha256": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The coefficient congruence in the second COMMENTS paragraph of OEIS A396099. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →\n    ∀ n : ℕ, 2 < n →\n      PowerSeries.coeff n A % 4 =\n        if n % 4 = 3 ∨ n % 4 = 2 then 1 else 3\n",
+    "state": "preparing",
+    "target_digest": "04c855098c372e1da649ab07c540164f78aa63f7227a721034c914df95f6f443"
+  },
+  "target_id": "proposition"
+}
