@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET 1 and the lower summation limit include degrees one and two in the series. The congruence starts at degree three.",
+      "clause": "series-and-domain",
+      "conclusion": "Each coefficient in the congruence comes from the same A selected by the fixed-point equation in FORMULA (2.a).",
+      "definitions": "The opening sum identifies a(n) with the integer coefficient of x to the power n, exactly PowerSeries.coeff n A in Lean.",
+      "dependencies": "The target uses Mathlib PowerSeries over ℤ. The pinned generatingSeries is mk a, so coeff_mk identifies its coefficients with a.",
+      "hypotheses": "The series has integer coefficients. Starting the sum at degree one is represented by the explicit zero-constant premise.",
+      "nonvacuity": "The pinned generating_equation exhibits a zero-constant integer fixed point and gives its coefficient of degree one as one.",
+      "quantifiers": "The outer binder ranges over all integer formal power series. The two assumptions select the unique generating series of the original question.",
+      "scope_and_credit": "Hanna supplies the generating series in FORMULA and OFFSET. The pinned Trureturing construction gives the corresponding Lean series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis fixes degree zero. The residue condition applies only from degree three onward.",
+      "clause": "zero-constant",
+      "conclusion": "The target passes the same zero-constant A to the fixed-point condition and then to the coefficient conclusion.",
+      "definitions": "PowerSeries.constantCoeff A extracts the degree-zero coefficient. Its vanishing gives the formal-series meaning of A(0)=0.",
+      "dependencies": "The vanishing constant coefficient makes A admissible as an inner formal series and is used when the proof simplifies substitution into X.",
+      "hypotheses": "The constant coefficient must be zero in ℤ. This follows from the normalization of the expansion starting at degree one.",
+      "nonvacuity": "The first conjunct of generating_equation says that the constructed integer generating series satisfies this premise.",
+      "quantifiers": "The zero-constant premise is required of every candidate A before the quantification over coefficient indices.",
+      "scope_and_credit": "Hanna’s series expansion supplies the normalization. The pinned generating_equation and generating_unique establish existence and uniqueness with it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term condition makes inner substitution valid. The fixed-point equation holds at all degrees, including degrees below the residue cutoff.",
+      "clause": "composition-fixed-point",
+      "conclusion": "The equation fixes the original generating series. The same A supplies every coefficient in the conclusion.",
+      "definitions": "A.subst A is the second iterate. PowerSeries.subst (A.subst A) A gives the third. Multiplication is the ordinary formal series product.",
+      "dependencies": "Solution.lean unfolds iterate and simplifies substitution into X using the zero constant premise. The repaired target names PowerSeries.subst explicitly.",
+      "hypotheses": "After the zero-constant premise, Lean requires equality of A with X plus the product of its second and third compositional iterates.",
+      "nonvacuity": "The pinned generating_equation supplies a witness to this fixed-point equation. generating_unique identifies every normalized witness with it.",
+      "quantifiers": "The equation constrains the whole A selected by the outer binder. The later index binder governs the coefficient congruence.",
+      "scope_and_credit": "Hanna states the equation in NAME and FORMULA (2.a) and writes nested composition in EXAMPLE. Trureturing supplies the existence and uniqueness declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause includes n = 3 and excludes degrees zero, one and two. The OEIS DATA starts 1, 1, 5, 39, 383, 4357, consistent with the phase.",
+      "clause": "period-four-congruence",
+      "conclusion": "Indices 3, 4, 5, 6 have respective residues 3, 0, 1, 2, and the specified coefficient remainders are 1, 3, 3, 1. These branches exhaust all indices.",
+      "definitions": "The degree-n coefficient has integer remainder modulo four. The branch selector uses the natural-number remainder of the same n.",
+      "dependencies": "The pinned hanna_conjecture gives the identical integer remainder. generating_unique and coeff_mk transport the result to any qualifying A.",
+      "hypotheses": "Both fixed-point premises remain in force. The strict index guard starts the congruence at n = 3.",
+      "nonvacuity": "The generating_equation witness satisfies both premises and n = 3 satisfies the bound. The assertion covers every subsequent index.",
+      "quantifiers": "Lean covers every qualifying A and all natural n with 2 < n. These indices are exactly the integers greater than two in the original question.",
+      "scope_and_credit": "This is Hanna’s full second COMMENTS conjecture and the fixed Trureturing declaration proves it. The other three COMMENTS paragraphs have separate statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0fb95275531e8fcdea636921becf239697b7f25014997727aa82e7b83a6675f2",
+  "repository": "lean4human/L4H-20261210-121420-FB82-HannaOEISA396099PeriodFour",
+  "reviewer_operation": "site-review-SfSXNGzvp34QWFEe92WYh9oc3BwQmGdZioA9sNRq6fY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean cover the complete second COMMENTS conjecture of OEIS A396099. The clauses account for the indexed coefficient expansion, zero constant coefficient, equation (2.a) and complete modulo-four conclusion. The fixed existence and uniqueness results justify quantifying over all qualifying series. The three other COMMENTS statements are independently posed companion conjectures.",
+  "source_digest": "6e0e444d04883004b7efb0e546c10a9a27ef78a4dbbc46f6cd0ceb64786f7954",
+  "target_id": "proposition"
+}
